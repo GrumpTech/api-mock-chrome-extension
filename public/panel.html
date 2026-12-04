@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API Mock</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <main>
+      <section id="overview-page" class="page" aria-labelledby="overview-title">
+        <h1 id="overview-title" class="visually-hidden">
+          Intercepted requests
+        </h1>
+        <div class="overview-toolbar">
+          <label class="pause-toggle">
+            <input
+              id="toggle-pause"
+              class="visually-hidden pause-toggle__input"
+              type="checkbox"
+            />
+            <span class="pause-toggle__track" aria-hidden="true">
+              <span class="pause-toggle__thumb"></span>
+            </span>
+            <span>Pause requests</span>
+          </label>
+          <div class="import-controls">
+            <div id="openapi-import" class="openapi-import" hidden>
+              <span id="openapi-import-file" class="openapi-import-file"></span>
+              <button
+                id="remove-openapi-import"
+                class="remove-openapi-button"
+                type="button"
+                aria-label="Remove imported OpenAPI file"
+                title="Remove imported OpenAPI file"
+              >
+                &times;
+              </button>
+            </div>
+            <button id="openapi-import-button" class="secondary-button" type="button">
+              Import OpenAPI
+            </button>
+          </div>
+        </div>
+        <ul id="held-requests" aria-live="polite"></ul>
+      </section>
+
+      <dialog id="openapi-import-dialog" aria-labelledby="openapi-import-title">
+        <form id="openapi-import-form">
+          <h2 id="openapi-import-title">Import OpenAPI file</h2>
+          <label for="openapi-base-path">Base path</label>
+          <input
+            id="openapi-base-path"
+            name="basePath"
+            type="text"
+            placeholder="/api"
+            required
+          />
+          <label for="openapi-file">OpenAPI file</label>
+          <input
+            id="openapi-file"
+            name="file"
+            type="file"
+            accept=".json,.yaml,.yml,application/json,application/yaml,text/yaml"
+            required
+          />
+          <p id="openapi-import-error" class="import-error" role="alert"></p>
+          <footer class="import-actions">
+            <button id="cancel-openapi-import" class="back-button" type="button">Cancel</button>
+            <button id="submit-openapi-import" class="primary-button" type="submit">Import</button>
+          </footer>
+        </form>
+      </dialog>
+
+      <section
+        id="detail-page"
+        class="page"
+        aria-labelledby="detail-title"
+        hidden
+      >
+        <header class="detail-header">
+          <h1 id="detail-title">Mock response</h1>
+          <button id="back-to-overview" class="back-button" type="button">
+            Back
+          </button>
+        </header>
+        <div id="detail-request" class="request-card"></div>
+        <form id="response-form">
+          <fieldset class="form-section">
+            <legend>Response</legend>
+            <div class="response-fields">
+              <div class="status-code-field">
+                <label for="response-status-code">Status code</label>
+                <input
+                  id="response-status-code"
+                  name="statusCode"
+                  type="number"
+                  min="100"
+                  max="599"
+                  value="200"
+                  required
+                />
+              </div>
+              <div class="response-field">
+                <label for="response-headers">Headers</label>
+                <textarea
+                  id="response-headers"
+                  name="headers"
+                  rows="5"
+                  spellcheck="false"
+                  aria-describedby="headers-help"
+                ></textarea>
+                <small id="headers-help">One header per line, for example: Content-Type: application/json</small>
+              </div>
+              <div class="response-field">
+                <label for="response-body">Body</label>
+                <textarea id="response-body" name="body" rows="9"></textarea>
+              </div>
+            </div>
+          </fieldset>
+          <footer class="form-actions">
+            <p id="response-status" class="response-status" role="status" aria-live="polite"></p>
+            <div class="response-actions">
+              <button id="release-request" class="secondary-button" type="button">Release request</button>
+              <button class="primary-button" type="submit">Send mock response</button>
+            </div>
+          </footer>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>

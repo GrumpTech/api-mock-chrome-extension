@@ -1,0 +1,20 @@
+{
+  "name": "api-mock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that pauses matching requests so you can release, cancel, or answer them yourself.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.300",
+    "devtools-protocol": "^0.0.1666840",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "openapi-sampler": "^1.7.11",
+    "yaml": "^2.9.1"
+  }
+}
